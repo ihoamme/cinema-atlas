@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinema Atlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-noise" aria-hidden="true"></div>
+
+  <main class="page-shell">
+    <section class="hero-panel">
+      <div class="hero-copy">
+        <p class="eyebrow">Immersive Movie Explorer</p>
+        <h1>Cinema Atlas</h1>
+        <p class="hero-text">
+          Search a much larger catalog, browse by genre, sort by popularity or rating, and open rich movie details
+          without leaving the page.
+        </p>
+      </div>
+
+      <div class="hero-actions">
+        <form id="search-form" class="search-form">
+          <label class="field-label" for="search-input">Search movies</label>
+          <div class="search-row">
+            <input
+              id="search-input"
+              name="query"
+              type="text"
+              placeholder="Search for Dune, Parasite, Spirited Away..."
+              autocomplete="off"
+            >
+            <button type="submit">Search</button>
+          </div>
+        </form>
+
+        <div class="filter-grid">
+          <label class="control">
+            <span class="field-label">Genre</span>
+            <select id="genre-filter">
+              <option value="">All genres</option>
+            </select>
+          </label>
+
+          <label class="control">
+            <span class="field-label">Sort by</span>
+            <select id="sort-filter">
+              <option value="popularity.desc">Popularity</option>
+              <option value="vote_average.desc">Highest rated</option>
+              <option value="primary_release_date.desc">Newest</option>
+              <option value="revenue.desc">Biggest box office</option>
+            </select>
+          </label>
+
+          <label class="control">
+            <span class="field-label">Minimum rating</span>
+            <select id="rating-filter">
+              <option value="0">Any rating</option>
+              <option value="5">5+</option>
+              <option value="6">6+</option>
+              <option value="7">7+</option>
+              <option value="8">8+</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="quick-picks">
+          <button class="chip" type="button" data-suggestion="The Dark Knight">The Dark Knight</button>
+          <button class="chip" type="button" data-suggestion="Inception">Inception</button>
+          <button class="chip" type="button" data-suggestion="Interstellar">Interstellar</button>
+          <button class="chip" type="button" data-suggestion="Spider-Man">Spider-Man</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-panel">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Now Showing</p>
+          <h2 id="results-title">Connecting to the catalog...</h2>
+        </div>
+        <p id="status-message" class="status-message">This version is designed for TMDb so we can support deeper search and discovery.</p>
+      </div>
+
+      <section id="setup-banner" class="setup-banner hidden">
+        <p class="setup-title">TMDb token needed</p>
+        <p>
+          Add your TMDb Read Access Token to <code>config.js</code> to unlock the full catalog experience.
+        </p>
+      </section>
+
+      <section id="featured-spotlight" class="featured-spotlight hidden" aria-live="polite"></section>
+      <section id="results-grid" class="results-grid" aria-live="polite"></section>
+
+      <div class="load-more-wrap">
+        <button id="load-more-button" class="load-more hidden" type="button">Load More</button>
+      </div>
+
+      <template id="movie-card-template">
+        <article class="movie-card">
+          <button class="poster-button" type="button">
+            <img class="movie-poster" alt="">
+          </button>
+          <div class="movie-body">
+            <div class="movie-row">
+              <span class="movie-year"></span>
+              <span class="movie-score"></span>
+            </div>
+            <h3 class="movie-title"></h3>
+            <p class="movie-genres"></p>
+            <p class="movie-overview"></p>
+            <button class="detail-button" type="button">Open Details</button>
+          </div>
+        </article>
+      </template>
+    </section>
+  </main>
+
+  <div id="detail-modal" class="detail-modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="close-modal-button" class="close-button" type="button" aria-label="Close details">&times;</button>
+      <div id="modal-content" class="modal-content"></div>
+    </section>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
